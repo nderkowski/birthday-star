@@ -24,9 +24,9 @@ This project is a small free web page that finds that star for anyone.
 
 Fork, then open a pull request. A short note on how to open the page and run the tests is enough.
 
-## Use and credit
+## Use and licence
 
-MIT licence. I plan to put this on my own website, which also sells sky posters, with credit to whoever built it.
+MIT licence. I plan to put this on my own website, which also sells sky posters.
 
 ## Open the page
 
