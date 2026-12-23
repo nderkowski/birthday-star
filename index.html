@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src blob: data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#081017">
+<meta name="description" content="Find the star whose light set out around the time you were born.">
+<title>Your birthday star</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23081017'/%3E%3Cpath d='M16 3l2.6 10.4L29 16l-10.4 2.6L16 29l-2.6-10.4L3 16l10.4-2.6z' fill='%23E2B35C'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Your birthday star</h1>
+  <p>Somewhere up there is a star about as many light-years away as you are old. The light you see from it tonight set out around the time you were born.</p>
+</header>
+
+<main>
+  <p id="no-script">This page needs its script to work. If you see this, the script did not load.</p>
+
+  <form id="form" autocomplete="off" novalidate>
+    <fieldset>
+      <legend>When were you born?</legend>
+      <div class="date">
+        <label>Day <input id="day" type="text" inputmode="numeric" maxlength="2" aria-describedby="date-error"></label>
+        <label>Month
+          <select id="month" aria-describedby="date-error">
+            <option value="">Choose</option>
+            <option value="1">January</option>
+            <option value="2">February</option>
+            <option value="3">March</option>
+            <option value="4">April</option>
+            <option value="5">May</option>
+            <option value="6">June</option>
+            <option value="7">July</option>
+            <option value="8">August</option>
+            <option value="9">September</option>
+            <option value="10">October</option>
+            <option value="11">November</option>
+            <option value="12">December</option>
+          </select>
+        </label>
+        <label>Year <input id="year" type="text" inputmode="numeric" maxlength="4" aria-describedby="date-error"></label>
+      </div>
+      <p class="error" id="date-error" role="alert"></p>
+    </fieldset>
+    <fieldset>
+      <legend>Which half of the world are you in?</legend>
+      <label class="choice"><input type="radio" name="half" value="N" aria-describedby="half-error"> North of the equator</label>
+      <label class="choice"><input type="radio" name="half" value="S" aria-describedby="half-error"> South of the equator</label>
+      <p class="error" id="half-error" role="alert"></p>
+    </fieldset>
+    <button class="button main">Find my star</button>
+    <p class="quiet">Your date stays on this page. Nothing is sent or saved.</p>
+  </form>
+
+  <section id="result" aria-labelledby="name" hidden>
+    <div class="top">
+      <p class="kicker" id="kicker">Your birthday star</p>
+      <h2 id="name" tabindex="-1"></h2>
+      <p class="quiet" id="also"></p>
+      <p id="story"></p>
+    </div>
+
+    <div class="picture" id="picture">
+      <img id="poster" width="1080" height="1350" alt="">
+      <div class="buttons">
+        <a class="button main" id="save">Save picture</a>
+        <button class="button" id="share" type="button" hidden>Share picture</button>
+      </div>
+      <p class="error" id="share-error" role="alert"></p>
+      <p class="quiet" id="picture-note"></p>
+    </div>
+
+    <div class="rest">
+      <dl id="facts">
+        <div><dt>When its light left</dt><dd id="left"></dd></div>
+        <div><dt>Where it is</dt><dd id="where"></dd></div>
+        <div><dt>Can you see it?</dt><dd id="see"></dd></div>
+        <div id="when-row"><dt>When to look</dt><dd id="when"></dd></div>
+      </dl>
+
+      <section class="next" id="next" aria-labelledby="next-title">
+        <h3 id="next-title"></h3>
+        <p id="next-text"></p>
+        <p id="next-more"></p>
+        <a class="button" id="calendar" download="next-birthday-star.ics">Add to calendar</a>
+        <p class="quiet" id="calendar-note"></p>
+      </section>
+
+      <details>
+        <summary>How we pick, and how sure we are</summary>
+        <p>We count your age in days and turn it into light-years.</p>
+        <p>A star fits when it is within about a year of your age, counting both the gap and the uncertainty of its distance.</p>
+        <p>We look first for a star with a name that you can see with just your eyes from your half of the world. If none fits, we try stars that only have a number, then fainter ones, then ones only the other half can see.</p>
+        <p>“Give or take” means this: astronomers expect the true distance to lie inside the range about two times out of three. When good measurements disagree, we widen it. If it is wider than one light-year either way, we leave the star out.</p>
+        <p id="source"></p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Star data from <a href="https://www.wikidata.org/wiki/Wikidata:Copyright">Wikidata</a> (CC0). Free and open source, MIT licence.</p>
+</footer>
+
+<script src="stars.js"></script>
+<script src="sums.js"></script>
+<script src="picture.js"></script>
+<script src="page.js"></script>
+</body>
+</html>
